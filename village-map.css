@@ -1,0 +1,29 @@
+/* Interactive Village Map, flat 2D illustrations and seasonal landscape */
+#villageMap{position:relative;isolation:isolate;max-width:1160px;margin:0 auto 18px;padding:12px;border:1px solid #d7e6df;border-radius:22px;background:#fffaf5;color:#654955;scroll-margin-top:14px}
+#villageMap .vm-head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:4px 4px 10px}
+#villageMap .vm-kicker{font-size:10px;letter-spacing:.12em;font-weight:700;color:#927589;margin:0 0 3px}
+#villageMap h2{font-size:clamp(24px,3.2vw,34px);font-weight:750;line-height:1.1;color:#527967;margin:0 0 4px}
+#villageMap .vm-head p:not(.vm-kicker){font-size:13px;line-height:1.5;margin:0;color:#765c6e}
+#villageMap .vm-shortcut,#villageMap .vm-foot a{font-size:12px;color:#527967;font-weight:650;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #c6ded0;background:#e6f3eb;border-radius:12px}
+#villageMap .vm-scene{position:relative;isolation:isolate;border-radius:16px;overflow:hidden;background:#deeee8;padding:14px}
+#villageMap .vm-landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#villageMap .vm-places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+#villageMap .vm-place{appearance:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:128px;padding:8px 6px;border:2px solid #ffffffc9;border-radius:18px;background:var(--vm-tile);color:#654955;text-decoration:none;font:inherit;text-align:center;cursor:pointer;box-shadow:none;transition:transform .2s ease,border-color .2s ease}
+#villageMap .vm-place svg{width:100px;height:80px;max-width:100%;display:block;flex:none;transition:transform .22s ease}
+#villageMap .vm-place .vm-name{font-size:14px;line-height:1.25;font-weight:750;overflow-wrap:anywhere}
+#villageMap .vm-th{font-size:11px;line-height:1.4;color:#705c69;font-weight:500;overflow-wrap:anywhere}
+#villageMap .vm-place:hover{filter:none;border-color:#83b4a0}
+#villageMap .vm-place:hover svg,#villageMap .vm-place:focus-visible svg{transform:translateY(-3px)}
+#villageMap .vm-place:active{transform:scale(.98)}
+#villageMap :is(a,button):focus-visible{outline:3px solid #527967;outline-offset:3px}
+#villageMap .vm-foot{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;padding:8px 4px 0;color:#806579;font-size:12px}
+#vmStatus{width:100%;margin:0;color:#995b75;font-size:12px}#vmStatus:empty{display:none}
+#villageMap .vm-moon{display:none}
+:root[data-season=night] #villageMap .vm-sun{display:none}
+:root[data-season=night] #villageMap .vm-moon{display:inline}
+#villageMap .vm-spark{animation:vm-twinkle 4s ease-in-out var(--vm-delay) infinite}
+@keyframes vm-twinkle{0%,100%{opacity:.42}50%{opacity:1}}
+@media(max-width:700px){#villageMap{padding:9px;margin-bottom:12px;border-radius:18px}#villageMap .vm-scene{padding:9px}#villageMap .vm-places{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#villageMap .vm-place{min-height:100px;border-radius:13px;padding:5px 3px;gap:2px}#villageMap .vm-place svg{width:72px;height:58px}#villageMap .vm-place .vm-name{font-size:12px}#villageMap .vm-th{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#villageMap .vm-spark{animation:none!important}#villageMap .vm-place,#villageMap .vm-place svg{transition:none!important;transform:none!important}}
+.cv-motion-off #villageMap .vm-spark{animation:none!important}
+.cv-motion-off #villageMap .vm-place,.cv-motion-off #villageMap .vm-place svg{transition:none!important;transform:none!important}
