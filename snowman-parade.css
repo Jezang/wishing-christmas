@@ -1,0 +1,24 @@
+/* v7.7 — one approved-only rotation, two visual modes */
+#svShowcase .sp-kicker{font-size:10px;color:#94758a;letter-spacing:.12em;font-weight:750;margin:0 0 4px}
+#svShowcase #spMode{background:#f6dce8;border:1px solid #d5a7be;color:#80516a;min-height:44px;border-radius:12px;font-size:12px;font-weight:700;padding:7px 11px}
+#svShowcase #spMode[aria-pressed=false]{background:#ede9ed;color:#6f626d;border-color:#d3c9d1}
+#snowmanParade{scroll-margin-top:16px}
+#svShowcase .sp-bunting,#svShowcase .sp-route{display:none}
+#svShowcase.sv-parade-mode .sv-scene{position:relative;isolation:isolate;padding-top:32px;overflow:hidden}
+#svShowcase.sv-parade-mode .sp-bunting{position:absolute;z-index:0;pointer-events:none;top:8px;left:5%;right:5%;display:flex;justify-content:space-between;align-items:start;border-top:2px solid #b696a6;transform:rotate(-.7deg)}
+#svShowcase.sv-parade-mode .sp-bunting i{display:block;width:clamp(10px,2.6vw,25px);height:clamp(12px,2.5vw,24px);background:var(--sp-flag);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;animation:sp-flag 4s ease-in-out infinite}
+#svShowcase.sv-parade-mode .sp-bunting i:nth-child(2n){animation-delay:-1.9s}
+#svShowcase.sv-parade-mode .sp-route{display:block;position:absolute;z-index:0;left:3%;right:3%;bottom:29%;height:20%;border:1px solid #d8bfaa;border-radius:999px;background:#f7e4cf99;pointer-events:none}
+#svShowcase.sv-parade-mode .sp-route::after{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:2px dashed #fffaf3}
+#svShowcase.sv-parade-mode .sv-friends{position:relative;z-index:1}
+#svShowcase.sv-parade-mode .sv-person canvas{animation:sp-march 2.4s ease-in-out var(--sp-delay,0s) infinite;transform-origin:50% 88%;will-change:transform}
+#svShowcase.sv-parade-mode .sv-person{min-width:0}
+#svShowcase.sv-parade-mode .sv-author,#svShowcase.sv-parade-mode .sv-name{overflow-wrap:anywhere}
+#svShowcase .sp-hint{font-size:11px;color:#765c70;line-height:1.5;margin:8px 0 3px}
+#svShowcase .sp-hint[hidden]{display:none!important}
+@keyframes sp-march{0%,100%{transform:translate(-3px,0) rotate(-3deg)}25%{transform:translate(0,-5px) rotate(0)}50%{transform:translate(3px,0) rotate(3deg)}75%{transform:translate(0,-4px) rotate(0)}}
+@keyframes sp-flag{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#svShowcase.sv-parade-mode .sv-friends:focus-within canvas,#svShowcase.sv-parade-mode .sv-friends:hover canvas,#svShowcase.cv-rotation-paused .sv-person canvas,#svShowcase.cv-rotation-paused .sp-bunting i{animation-play-state:paused}
+.cv-motion-off #svShowcase .sv-person canvas,.cv-motion-off #svShowcase .sp-bunting i{animation:none!important;will-change:auto}
+@media(prefers-reduced-motion:reduce){#svShowcase .sv-person canvas,#svShowcase .sp-bunting i{animation:none!important;will-change:auto}}
+@media(max-width:700px){#svShowcase.sv-parade-mode .sv-scene{padding-top:24px}#svShowcase .sp-hint{font-size:10px}#svShowcase .sp-route{bottom:25%}}
