@@ -1,0 +1,25 @@
+/* v8.0 — compact festival hub; all activities stay in the existing document */
+#festivalZones{max-width:1160px;margin:0 auto 18px;padding:12px;border:1px solid #e0d5df;border-radius:19px;background:#fffaf5;color:#654955;scroll-margin-top:14px}
+#festivalZones .fz-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:9px}
+#festivalZones .fz-head p{font-size:10px;color:#927589;font-weight:750;letter-spacing:.12em;margin:0 0 4px}
+#fzTitle{font-size:clamp(19px,2.8vw,27px);line-height:1.2;margin:0;color:#527967}
+#festivalZones .fz-head a{min-height:40px;display:inline-flex;align-items:center;padding:6px 10px;font-size:12px;font-weight:700;text-decoration:none;color:#80516a;background:#f8dce8;border:1px solid #d9a8bd;border-radius:11px}
+#festivalZones .fz-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+#festivalZones .festival-zone{min-width:0;border:1px solid #d9c8df;border-radius:13px;background:#f0e9f7}
+#festivalZones .festival-zone:nth-child(2){background:#e6f3eb;border-color:#b9d6c6}
+#festivalZones .festival-zone:nth-child(3){background:#fae5ed;border-color:#e0b8ca}
+#festivalZones .festival-zone[open]{grid-column:1/-1}
+#festivalZones .festival-zone summary{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 10px;cursor:pointer;list-style:none;color:#654955}
+#festivalZones .festival-zone summary::-webkit-details-marker{display:none}
+#festivalZones .fz-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;background:#fffaf5;border:1px solid #e0d1df;border-radius:10px;font-size:21px;color:#8d6b96}
+#festivalZones .fz-label{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+#festivalZones .fz-label strong{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+#festivalZones .fz-label small{font-size:11px;line-height:1.4;color:#765c6e;overflow-wrap:anywhere}
+#festivalZones .fz-chevron{flex:none;font-size:19px;color:#80516a;line-height:1}
+#festivalZones .festival-zone[open] .fz-chevron{transform:rotate(180deg)}
+#festivalZones .festival-zone > section{margin:0 5px 5px;max-width:none;border-radius:10px}
+#festivalZones :is(summary,a):focus-visible{outline:3px solid #527967;outline-offset:2px}
+#villageMap .vm-foot{gap:6px}
+#villageMap .vm-foot a{min-height:44px}
+@media(max-width:760px){#festivalZones{padding:9px;margin-bottom:12px;border-radius:16px}#festivalZones .fz-list{grid-template-columns:minmax(0,1fr);gap:6px}#festivalZones .festival-zone summary{min-height:52px;padding:6px 9px}#festivalZones .fz-icon{width:33px;height:33px;font-size:19px}#festivalZones .fz-label strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#festivalZones *{scroll-behavior:auto}}
